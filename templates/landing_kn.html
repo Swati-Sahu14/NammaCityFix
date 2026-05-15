@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ರಿಪೋರ್ಟ್-ಇಟ್ | ನಾಗರಿಕ ಸಮಸ್ಯೆ ವರದಿ ವೇದಿಕೆ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d7a;
+      --secondary: #00b4d8;
+      --accent: #ff6b35;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 86, 179, 0.95) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 2rem;
+      background: rgba(0, 86, 179, 0.98) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.5rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--secondary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .logo {
+      height: 50px;
+      transition: var(--transition);
+      filter: brightness(0) invert(1);
+    }
+
+    .logo:hover {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 180px 20px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .main-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .main-buttons .btn {
+      min-width: 220px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+
+    .main-buttons .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-buttons .btn-primary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .main-buttons .btn-primary:hover {
+      background: #00a2c3;
+    }
+
+    .main-buttons .btn-outline-light {
+      border: 2px solid white;
+      background: transparent;
+    }
+
+    .main-buttons .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 100px 20px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      color: var(--primary-dark);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 5px;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      border-radius: 5px;
+    }
+
+    /* About Section */
+    #about {
+      background-color: white;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-image {
+      flex: 1;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .about-image:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Government Section */
+    #government {
+      background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+    }
+
+    .government-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .government-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .government-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      transition: var(--transition);
+    }
+
+    .government-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .government-card h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Features Section */
+    #features {
+      background-color: white;
+    }
+
+    .features-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 180, 216, 0.3);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Stats Section */
+    #stats {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-number i {
+      margin-right: 15px;
+      font-size: 2.5rem;
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Testimonials */
+    #testimonials {
+      background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      margin: 20px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 5rem;
+      color: rgba(0, 180, 216, 0.1);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .author-info h4 {
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .author-info p {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-bottom: 0;
+    }
+
+    /* Contact Section */
+    #contact {
+      background-color: white;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 60px 0 20px;
+      position: relative;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      height: 50px;
+      margin-bottom: 20px;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-links h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-links h3::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      bottom: -8px;
+      left: 0;
+      background: var(--secondary);
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Chatbot Styles */
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chatbot-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 180, 216, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+      animation: pulse 2s infinite;
+    }
+
+    .chatbot-icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(0, 180, 216, 0.4);
+    }
+
+    .chatbot-popup {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 350px;
+      height: 500px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+      z-index: 1001;
+      display: none;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .chatbot-popup.active {
+      display: block;
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .chatbot-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .chatbot-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chatbot-close:hover {
+      transform: scale(1.1);
+    }
+
+    .chatbot-body {
+      height: calc(100% - 120px);
+      padding: 20px;
+      overflow-y: auto;
+      background: #f8f9fa;
+    }
+
+    .chatbot-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: white;
+      border-top: 1px solid #e9ecef;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chatbot-input {
+      flex: 1;
+      border: 1px solid #e9ecef;
+      border-radius: 50px;
+      padding: 10px 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .chatbot-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .chatbot-send {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chatbot-send:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .chatbot-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .chatbot-overlay.active {
+      display: block;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(0, 180, 216, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 216, 0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .section {
+        padding: 80px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 150px 20px 80px;
+        min-height: auto;
+      }
+      
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      
+      .main-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .main-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .chatbot-popup {
+        width: 90%;
+        right: 5%;
+        height: 70vh;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+      
+      .logo {
+        height: 40px;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .chatbot-container {
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .chatbot-popup {
+        bottom: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/static/govt1.jpg" class="logo me-2" alt="ರಿಪೋರ್ಟ್-ಇಟ್ ಲೋಗೋ">
+        <span class="fw-bold">ರಿಪೋರ್ಟ್-ಇಟ್</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">ಮುಖಪುಟ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">ನಮ್ಮ ಬಗ್ಗೆ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">ವೈಶಿಷ್ಟ್ಯಗಳು</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#government">ಸರ್ಕಾರ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('track') }}">ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">ಸಂಪರ್ಕಿಸಿ</a>
+          </li>
+          <li>
+            <select id="languageSelect" onchange="setLanguage(this.value)" 
+            style="position:absolute; top:15px; right:20px; padding:5px; border-radius:5px;">
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="en">English</option>
+            </select>
+          </li>
+
+        </ul>
+        <div class="ms-lg-3 mt-3 mt-lg-0">
+          <a href="{{ url_for('auth') }}" class="btn btn-sm btn-outline-light me-2">ಅಧಿಕಾರಿ ಲಾಗಿನ್</a>
+          <a href="{{ url_for('complain') }}" class="btn btn-sm btn-primary">ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>ಕರ್ನಾಟಕವನ್ನು ರೂಪಿಸುವಲ್ಲಿ ನಿಮ್ಮ ಧ್ವನಿ ಮಹತ್ವದ್ದು</h1>
+      <p>ನಾಗರಿಕ ಸಮಸ್ಯೆಗಳನ್ನು ರಿಯಲ್-ಟೈಮ್ನಲ್ಲಿ ವರದಿ ಮಾಡಿ ಮತ್ತು ಸಂಪೂರ್ಣ ಪಾರದರ್ಶಕತೆಯೊಂದಿಗೆ ಅವುಗಳ ಪರಿಹಾರವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ. ಒಟ್ಟಾಗಿ, ನಾವು ಉತ್ತಮ ಸಮುದಾಯಗಳನ್ನು ನಿರ್ಮಿಸಬಹುದು.</p>
+      <div class="main-buttons">
+        <a href="{{ url_for('complain') }}" class="btn btn-primary btn-lg">
+          <i class="fas fa-exclamation-circle me-2"></i> ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ
+        </a>
+        <a href="{{ url_for('track') }}" class="btn btn-outline-light btn-lg">
+          <i class="fas fa-search me-2"></i> ಫಿರ್ಯಾದಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">ರಿಪೋರ್ಟ್-ಇಟ್ ಬಗ್ಗೆ</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p class="lead">ರಿಪೋರ್ಟ್-ಇಟ್ ಎಂಬುದು ನಾಗರಿಕರು ಮತ್ತು ಸ್ಥಳೀಯ ಸರ್ಕಾರದ ನಡುವಿನ ಅಂತರವನ್ನು ದೂರ ಮಾಡಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ ಕ್ರಾಂತಿಕಾರಿ ನಾಗರಿಕ ತೊಡಗಿಸಿಕೊಳ್ಳುವ ವೇದಿಕೆಯಾಗಿದೆ.</p>
+          <p>ನಿತ್ಯಜೀವನದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಕುಳಿಗಳು, ಕಸದ ಸಂಗ್ರಹ, ನೀರಿನ ಸೋರಿಕೆ, ಬೀದಿ ದೀಪಗಳ ದೋಷ ಮತ್ತು ಇತರ ನಾಗರಿಕ ಸಮಸ್ಯೆಗಳಂತಹ ಸಮಸ್ಯೆಗಳನ್ನು ಸುಲಭವಾಗಿ ವರದಿ ಮಾಡಲು ಕರ್ನಾಟಕದ ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕರಿಗೆ ಸಾಧನಗಳನ್ನು ಒದಗಿಸುವುದು ನಮ್ಮ ಧ್ಯೇಯವಾಗಿದೆ.</p>
+          <p>ರಿಯಲ್-ಟೈಮ್ ಸ್ಥಿತಿ ಟ್ರ್ಯಾಕಿಂಗ್, ನಿಖರವಾದ ಸ್ಥಳ ಟ್ಯಾಗಿಂಗ್ ಮತ್ತು ಬುದ್ಧಿವಂತ ಇಲಾಖಾ ರೂಟಿಂಗ್ ಸೇರಿದಂತೆ ಸುಧಾರಿತ ವೈಶಿಷ್ಟ್ಯಗಳೊಂದಿಗೆ, ರಿಪೋರ್ಟ್-ಇಟ್ ನಾಗರಿಕ ಸಮಸ್ಯೆಗಳನ್ನು ಸಂಬಂಧಿತ ಅಧಿಕಾರಿಗಳು ಸಮರ್ಥವಾಗಿ ಮತ್ತು ಪಾರದರ್ಶಕವಾಗಿ ನಿಭಾಯಿಸುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.</p>
+          <div class="mt-4">
+            <a href="#features" class="btn btn-outline-primary">ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ</a>
+          </div>
+        </div>
+        <div class="about-image floating">
+          <img src="/static/logo.jpeg" alt="ರಿಪೋರ್ಟ್-ಇಟ್ ಬಗ್ಗೆ" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">ಏಕೆ ರಿಪೋರ್ಟ್-ಇಟ್ ಅನ್ನು ಆರಿಸಬೇಕು?</h2>
+      <p class="text-center lead mb-5">ಕರ್ನಾಟಕದಲ್ಲಿ ಅತ್ಯಂತ ವ್ಯಾಪಕವಾದ ನಾಗರಿಕ ಸಮಸ್ಯೆ ವರದಿ ವೇದಿಕೆಯ ಅನುಭವ</p>
+      
+      <div class="features-container">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>ತ್ವರಿತ ವರದಿ</h3>
+          <p>ನಮ್ಮ ಅರ್ಥಗರ್ಭಿತ ಇಂಟರ್ಫೇಸ್ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ವರ್ಗೀಕರಣದೊಂದಿಗೆ 60 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಯಾವುದೇ ನಾಗರಿಕ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h3>ನಿಖರವಾದ ಸ್ಥಳ</h3>
+          <p>ವೇಗವಾದ ಸಮಸ್ಯೆ ಪರಿಹಾರಕ್ಕಾಗಿ ನಮ್ಮ ಸುಧಾರಿತ ಮ್ಯಾಪಿಂಗ್ ತಂತ್ರಜ್ಞಾನದೊಂದಿಗೆ ನಿಖರವಾದ ಸ್ಥಳಗಳನ್ನು ಗುರುತಿಸಿ.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h3>ರಿಯಲ್-ಟೈಮ್ ನವೀಕರಣಗಳು</h3>
+          <p>ನಿಮ್ಮ ಫಿರ್ಯಾದಿ ಸ್ಥಿತಿ ಮತ್ತು ಪರಿಹಾರ ಪ್ರಗತಿಯ ಬಗ್ಗೆ ತಕ್ಷಣದ ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ್ವೀಕರಿಸಿ.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>ಪ್ರದರ್ಶನ ವಿಶ್ಲೇಷಣೆ</h3>
+          <p>ಸಂಪೂರ್ಣ ಪಾರದರ್ಶಕತೆಗಾಗಿ ಇಲಾಖಾ ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯಗಳು ಮತ್ತು ಪರಿಹಾರ ದರಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>ಮಾಧ್ಯಮ ಲಗತ್ತುಗಳು</h3>
+          <p>ನೀವು ವರದಿ ಮಾಡುತ್ತಿರುವ ಸಮಸ್ಯೆಗಳ ಸ್ಪಷ್ಟ ಸಾಕ್ಷ್ಯವನ್ನು ಒದಗಿಸಲು ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>ಸಮುದಾಯ ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ</h3>
+          <p>ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಇತರರು ಯಾವ ಸಮಸ್ಯೆಗಳನ್ನು ವರದಿ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂಬುದನ್ನು ನೋಡಿ ಮತ್ತು ಪ್ರಮುಖ ಕಾರಣಗಳನ್ನು ಬೆಂಬಲಿಸಿ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section id="stats" class="section">
+    <div class="container">
+      <h2 class="text-white mb-5">ಸಂಖ್ಯೆಗಳಲ್ಲಿ ರಿಪೋರ್ಟ್-ಇಟ್</h2>
+      
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-users"></i>
+            250K+
+          </div>
+          <div class="stat-label">ಸಕ್ರಿಯ ಬಳಕೆದಾರರು</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-exclamation-circle"></i>
+            1.2M+
+          </div>
+          <div class="stat-label">ವರದಿ ಮಾಡಲಾದ ಸಮಸ್ಯೆಗಳು</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-check-circle"></i>
+            85%
+          </div>
+          <div class="stat-label">ಪರಿಹಾರ ದರ</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-clock"></i>
+            3.2 ದಿನಗಳು
+          </div>
+          <div class="stat-label">ಸರಾಸರಿ ಪರಿಹಾರ ಸಮಯ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Government Section -->
+  <section id="government" class="section">
+    <div class="container">
+      <h2 class="section-title">ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಉಪಕ್ರಮ</h2>
+      <p class="text-center lead mb-5">ನಾಗರಿಕ ಪ್ರತಿಕ್ರಿಯಾಶೀಲತೆ ಮತ್ತು ಆಡಳಿತವನ್ನು ಹೆಚ್ಚಿಸಲು ಒಂದು ಸಹಯೋಗಿ ಪ್ರಯತ್ನ</p>
+      
+      <div class="row">
+        <div class="col-lg-6 mb-4">
+          <div class="government-card">
+            <img src="/static/govtlanding.jpg" alt="ಸರ್ಕಾರದ ಉಪಕ್ರಮ" class="img-fluid">
+            <h3>ಪಾರದರ್ಶಕ ಆಡಳಿತ</h3>
+            <p>ಈ ವೇದಿಕೆಯು ಪಾರದರ್ಶಕ, ಜವಾಬ್ದಾರಿಯುತ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯಾಶೀಲ ಆಡಳಿತದ ಕುರಿತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಬದ್ಧತೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ. ತಂತ್ರಜ್ಞಾನವನ್ನು ಬಳಸಿಕೊಂಡು, ನಾವು ನಾಗರಿಕರ ಭಾಗವಹಿಸುವಿಕೆಗೆ ನೇರ ಚಾನಲ್ಗಳನ್ನು ಸೃಷ್ಟಿಸುತ್ತಿದ್ದೇವೆ.</p>
+            <p>ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕರ ಧ್ವನಿಯು ಸಕಾರಾತ್ಮಕ ಬದಲಾವಣೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಗೆ ಕೊಡುಗೆ ನೀಡುವ ಸ್ವಚ್ಛ, ಸುರಕ್ಷಿತ ಮತ್ತು ಉತ್ತಮವಾಗಿ ಸಂಪರ್ಕ ಹೊಂದಿದ ಕರ್ನಾಟಕವು ನಮ್ಮ ದೃಷ್ಟಿಯಾಗಿದೆ.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+          <div class="government-card">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop" alt="ಸ್ಮಾರ್ಟ್ ನಗರಗಳು" class="img-fluid">
+            <h3>ಸ್ಮಾರ್ಟ್ ಸಿಟೀಸ್ ಮಿಷನ್</h3>
+            <p>ರಿಪೋರ್ಟ್-ಇಟ್ ರಾಷ್ಟ್ರೀಯ ಸ್ಮಾರ್ಟ್ ಸಿಟೀಸ್ ಮಿಷನ್ಗೆ ಸಂರೇಖಿತವಾಗಿದೆ, ಕರ್ನಾಟಕದಾದ್ಯಂತ ಸುಸ್ಥಿರ ಮತ್ತು ನಾಗರಿಕ-ಸ್ನೇಹಿ ನಗರ ಪರಿಸರಗಳನ್ನು ರಚಿಸಲು ತಂತ್ರಜ್ಞಾನವನ್ನು ಬಳಸುತ್ತದೆ.</p>
+            <p>ಈ ವೇದಿಕೆಯು ಸಮಗ್ರ ಸಮಸ್ಯೆ ಪರಿಹಾರಕ್ಕಾಗಿ ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಗಳು, ನಗರ ನಿಗಮಗಳು, ವಿದ್ಯುತ್ ಮಂಡಳಿಗಳು ಮತ್ತು ನೀರು ಸರಬರಾಜು ಇಲಾಖೆಗಳು ಸೇರಿದಂತೆ ವಿವಿಧ ಸರ್ಕಾರಿ ಇಲಾಖೆಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸುತ್ತದೆ.</p>
+            <div class="mt-auto pt-3">
+              <a href="#" class="btn btn-outline-primary">ಸ್ಮಾರ್ಟ್ ನಗರಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 class="section-title">ಜನರು ಏನು ಹೇಳುತ್ತಿದ್ದಾರೆ</h2>
+      <p class="text-center lead mb-5">ತಮ್ಮ ಸಮುದಾಯಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಮಾಡಿದ ನಾಗರಿಕರಿಂದ ಕೇಳಿರಿ</p>
+      
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "ನಾನು ರಿಪೋರ್ಟ್-ಇಟ್ ಮೂಲಕ ನನ್ನ ಮಗುವಿನ ಶಾಲೆಯ ಬಳಿ ಇದ್ದ ಅಪಾಯಕಾರಿ ಕುಳಿಯನ್ನು ವರದಿ ಮಾಡಿದೆ, ಮತ್ತು ಅದು 48 ಗಂಟೆಗಳ ಒಳಗೆ ಸರಿಪಡಿಸಲ್ಪಟ್ಟಿತು! ಟ್ರ್ಯಾಕಿಂಗ್ ವೈಶಿಷ್ಟ್ಯವು ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ನನ್ನನ್ನು ನವೀಕರಿಸಿತು."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="ಪ್ರಿಯಾ ಕೆ.">
+              <div class="author-info">
+                <h4>ಪ್ರಿಯಾ ಕೆ.</h4>
+                <p>ನಿವಾಸಿ, ಬೆಂಗಳೂರು</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "ವೃದ್ಧ ನಾಗರಿಕನಾಗಿ, ರಿಪೋರ್ಟ್-ಇಟ್ ಬಳಸಲು ಎಷ್ಟು ಸುಲಭ ಎಂದು ನಾನು ಮೆಚ್ಚುತ್ತೇನೆ. ಧ್ವನಿ ವರದಿ ಆಯ್ಕೆಯು ಏನನ್ನೂ ಟೈಪ್ ಮಾಡದೆ ಬೀದಿ ದೀಪದ ದೋಷವನ್ನು ವರದಿ ಮಾಡಲು ನನಗೆ ಸಹಾಯ ಮಾಡಿತು."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="ರಮೇಶ ಪಿ.">
+              <div class="author-info">
+                <h4>ರಮೇಶ ಪಿ.</h4>
+                <p>ನಿವಾಸಿ, ಮೈಸೂರು</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "ಈ ವೇದಿಕೆಯ ಮೂಲಕ ಬಹು ವರದಿಗಳ ನಂತರ ನಮ್ಮ ನೆರೆಹೊರೆಯ ಕಸ ಸಂಗ್ರಹ ಸಮಸ್ಯೆಗಳು ಒಂದು ವಾರದೊಳಗೆ ಪರಿಹರಿಸಲ್ಪಟ್ಟವು. ಸಾಮೂಹಿಕ ವರದಿ ಮಾಡುವ ವೈಶಿಷ್ಟ್ಯವು ನಿಜವಾಗಿಯೂ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ!"
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="ಅನನ್ಯ ಎಸ್.">
+              <div class="author-info">
+                <h4>ಅನನ್ಯ ಎಸ್.</h4>
+                <p>ನಿವಾಸಿ, ಹುಬ್ಬಳ್ಳಿ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">ಸಂಪರ್ಕಿಸಿ</h2>
+      <p class="text-center lead mb-5">ರಿಪೋರ್ಟ್-ಇಟ್ ಬಗ್ಗೆ ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿಗೆ ನಾವು ಇಲ್ಲಿದ್ದೇವೆ</p>
+      
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h3>ನಮ್ಮ ಕಛೇರಿ</h3>
+              <p>ನಾಗರಿಕ ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ ಇಲಾಖೆ<br>ಕರ್ನಾಟಕ ಸರ್ಕಾರ<br>ಬೆಂಗಳೂರು - 560001</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h3>ಫೋನ್ ಬೆಂಬಲ</h3>
+              <p>+91 80 2222 5555<br>ಸೋಮ-ಶುಕ್ರ, 9AM-6PM</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h3>ನಮಗೆ ಇಮೇಲ್ ಮಾಡಿ</h3>
+              <p>support@reportit.karnataka.gov.in<br>helpdesk@reportit.karnataka.gov.in</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="ನಿಮ್ಮ ಹೆಸರು" required>
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="ನಿಮ್ಮ ಇಮೇಲ್" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="ವಿಷಯ">
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" rows="5" placeholder="ನಿಮ್ಮ ಸಂದೇಶ" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">ಸಂದೇಶ ಕಳುಹಿಸಿ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <img src="/static/govt1.jpg" alt="ರಿಪೋರ್ಟ್-ಇಟ್ ಲೋಗೋ" class="footer-logo">
+          <p>ರಿಪೋರ್ಟ್-ಇಟ್ ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ನಾಗರಿಕ ಭಾಗವಹಿಸುವಿಕೆಯ ಮೂಲಕ ನಾಗರಿಕ ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳನ್ನು ಹೆಚ್ಚಿಸಲು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಉಪಕ್ರಮವಾಗಿದೆ.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h3>ತ್ವರಿತ ಲಿಂಕ್ಗಳು</h3>
+          <ul>
+            <li><a href="#">ಮುಖಪುಟ</a></li>
+            <li><a href="#about">ನಮ್ಮ ಬಗ್ಗೆ</a></li>
+            <li><a href="#features">ವೈಶಿಷ್ಟ್ಯಗಳು</a></li>
+            <li><a href="#government">ಸರ್ಕಾರ</a></li>
+            <li><a href="{{ url_for('track') }}">ಫಿರ್ಯಾದಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>ಸಂಪನ್ಮೂಲಗಳು</h3>
+          <ul>
+            <li><a href="#">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</a></li>
+            <li><a href="#">ಸಹಾಯ ಕೇಂದ್ರ</a></li>
+            <li><a href="#">ಗೌಪ್ಯತಾ ನೀತಿ</a></li>
+            <li><a href="#">ಸೇವಾ ನಿಯಮಗಳು</a></li>
+            <li><a href="#">ಇಲಾಖಾ ಸಂಪರ್ಕಗಳು</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>ಇಲಾಖೆಗಳು</h3>
+          <ul>
+            <li><a href="#">ಬಿಬಿಎಂಪಿ</a></li>
+            <li><a href="#">ಬೆಸ್ಕಾಂ</a></li>
+            <li><a href="#">ಬಿಡಬ್ಲ್ಯೂಎಸ್ಎಸ್ಬಿ</a></li>
+            <li><a href="#">ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಗಳು</a></li>
+            <li><a href="#">ನಗರ ಅಭಿವೃದ್ಧಿ</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 ರಿಪೋರ್ಟ್-ಇಟ್. ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯಲಾಗಿದೆ. | ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಉಪಕ್ರಮ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chatbot Container -->
+  <div class="chatbot-container">
+    <div class="chatbot-icon" id="chatbotIcon">
+      <i class="fas fa-robot"></i>
+    </div>
+  </div>
+
+  <!-- Chatbot Popup -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <div class="chatbot-header">
+      <h3>ರಿಪೋರ್ಟ್-ಇಟ್ ಸಹಾಯಕ</h3>
+      <button class="chatbot-close" id="chatbotClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chat-message bot-message">
+        <p>ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ರಿಪೋರ್ಟ್-ಇಟ್ ಸಹಾಯಕ. ಇಂದು ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?</p>
+      </div>
+    </div>
+    <div class="chatbot-footer">
+      <input type="text" class="chatbot-input" id="chatbotInput" placeholder="ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ...">
+      <button class="chatbot-send" id="chatbotSend">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Overlay -->
+  <div class="chatbot-overlay" id="chatbotOverlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Animate elements when they come into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    document.querySelectorAll('.feature-card, .stat-item, .testimonial-card').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Hero background animation
+    const hero = document.querySelector('.hero');
+    const colors = [
+      'linear-gradient(135deg, #00509e, #003f7f)',
+      'linear-gradient(135deg, #0077b6, #00b4d8)',
+      'linear-gradient(135deg, #264653, #2a9d8f)',
+      'linear-gradient(135deg, #1e3c72, #2a5298)',
+      'linear-gradient(135deg, #3a0ca3, #7209b7)'
+    ];
+    let currentColor = 0;
+
+    setInterval(() => {
+      hero.style.background = colors[currentColor];
+      currentColor = (currentColor + 1) % colors.length;
+    }, 8000);
+
+    // Chatbot functionality
+    const chatbotIcon = document.getElementById('chatbotIcon');
+    const chatbotPopup = document.getElementById('chatbotPopup');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotOverlay = document.getElementById('chatbotOverlay');
+    const chatbotSend = document.getElementById('chatbotSend');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotBody = document.getElementById('chatbotBody');
+
+    // Open chatbot
+    chatbotIcon.addEventListener('click', function() {
+      chatbotPopup.classList.add('active');
+      chatbotOverlay.classList.add('active');
+      chatbotInput.focus();
+    });
+
+    // Close chatbot
+    chatbotClose.addEventListener('click', function() {
+      chatbotPopup.classList.remove('active');
+      chatbotOverlay.classList.remove('active');
+    });
+
+    // Close chatbot when clicking overlay
+    chatbotOverlay.addEventListener('click', function() {
+      chatbotPopup.classList.remove('active');
+      chatbotOverlay.classList.remove('active');
+    });
+
+    // Send message
+    chatbotSend.addEventListener('click', sendMessage);
+    chatbotInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    function sendMessage() {
+      const message = chatbotInput.value.trim();
+      if (message === '') return;
+
+      // Add user message
+      addMessage(message, 'user');
+      chatbotInput.value = '';
+
+      // Simulate bot response
+      setTimeout(() => {
+        const botResponse = getBotResponse(message);
+        addMessage(botResponse, 'bot');
+      }, 1000);
+    }
+
+    function addMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${sender}-message`;
+      
+      const messageP = document.createElement('p');
+      messageP.textContent = text;
+      
+      messageDiv.appendChild(messageP);
+      chatbotBody.appendChild(messageDiv);
+      
+      // Scroll to bottom
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function getBotResponse(message) {
+      const lowerMessage = message.toLowerCase();
+      
+      if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('ನಮಸ್ಕಾರ') || lowerMessage.includes('ಹಲೋ')) {
+        return "ನಮಸ್ಕಾರ! ಇಂದು ರಿಪೋರ್ಟ್-ಇಟ್ನೊಂದಿಗೆ ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?";
+      } else if (lowerMessage.includes('report') || lowerMessage.includes('issue') || lowerMessage.includes('ವರದಿ') || lowerMessage.includes('ಸಮಸ್ಯೆ')) {
+        return "ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಲು, ನಮ್ಮ ಮುಖಪುಟದಲ್ಲಿರುವ 'ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ' ಬಟನ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ. ನಿಮ್ಮ ಫಿರ್ಯಾದಿಯನ್ನು ಸಲ್ಲಿಸಲು ನಿಮ್ಮನ್ನು ಸರಳ ಪ್ರಕ್ರಿಯೆಯ ಮೂಲಕ ಮಾರ್ಗದರ್ಶನ ಮಾಡಲಾಗುವುದು.";
+      } else if (lowerMessage.includes('track') || lowerMessage.includes('status') || lowerMessage.includes('ಟ್ರ್ಯಾಕ್') || lowerMessage.includes('ಸ್ಥಿತಿ')) {
+        return "'ಫಿರ್ಯಾದಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ' ಬಟನ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡುವ ಮೂಲಕ ನಿಮ್ಮ ಫಿರ್ಯಾದಿ ಸ್ಥಿತಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಬಹುದು. ನಿಮಗೆ ನಿಮ್ಮ ಫಿರ್ಯಾದಿ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಬೇಕಾಗುತ್ತದೆ.";
+      } else if (lowerMessage.includes('contact') || lowerMessage.includes('help') || lowerMessage.includes('ಸಂಪರ್ಕ') || lowerMessage.includes('ಸಹಾಯ')) {
+        return "ವ್ಯವಹಾರದ ಸಮಯದಲ್ಲಿ (ಸೋಮ-ಶುಕ್ರ, 9AM-6PM) support@reportit.karnataka.gov.in ಗೆ ಇಮೇಲ್ ಮಾಡುವುದರ ಮೂಲಕ ಅಥವಾ +91 80 2222 5555 ಗೆ ಕರೆ ಮಾಡುವುದರ ಮೂಲಕ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು.";
+      } else if (lowerMessage.includes('thank') || lowerMessage.includes('ಧನ್ಯವಾದ')) {
+        return "ಸ್ವಾಗತ! ನಾನು ನಿಮಗೆ ಇನ್ನೇನು ಸಹಾಯ ಮಾಡಬಹುದು?";
+      } else {
+        return "ನಾನು ರಿಪೋರ್ಟ್-ಇಟ್ನೊಂದಿಗೆ ಸಹಾಯ ಮಾಡಲು ಇಲ್ಲಿದ್ದೇನೆ. ನೀವು ಸಮಸ್ಯೆಗಳನ್ನು ವರದಿ ಮಾಡುವುದು, ಫಿರ್ಯಾದಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು ಅಥವಾ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸುವುದು ಬಗ್ಗೆ ನನ್ನನ್ನು ಕೇಳಬಹುದು.";
+      }
+    }
+  </script>
+</body>
+
+</html>

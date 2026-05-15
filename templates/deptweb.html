@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JE Dashboard | Assigned Complaints</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2f80ed;
+            --primary-light: #e8f2ff;
+            --primary-dark: #1a6bd6;
+            --secondary: #6c757d;
+            --success: #27ae60;
+            --warning: #e2b93b;
+            --danger: #eb5757;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --smooth-transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, #f0f6ff 0%, #ffffff 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Elements */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #d9e8ff 100%);
+            z-index: -1;
+            border-bottom-left-radius: 30% 20%;
+            border-bottom-right-radius: 30% 20%;
+        }
+
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -2;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h100v100H0z' fill='none'/%3E%3Cpath d='M25 25h50v50H25z' stroke='%232f80ed' stroke-width='2' fill='none'/%3E%3Cpath d='M30 30h40v40H30z' stroke='%232f80ed' stroke-width='1' fill='none'/%3E%3Cpath d='M35 35h30v30H35z' stroke='%232f80ed' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+            background-size: 300px;
+        }
+
+        .floating-icon {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.05;
+            font-size: 10rem;
+            color: var(--primary);
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            transform: rotate(15deg);
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 25%;
+            right: 10%;
+            transform: rotate(-10deg);
+        }
+
+        .floating-icon:nth-child(3) {
+            bottom: 20%;
+            left: 10%;
+            transform: rotate(5deg);
+        }
+
+        .floating-icon:nth-child(4) {
+            bottom: 15%;
+            right: 8%;
+            transform: rotate(-15deg);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: #4f4f4f !important;
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 0.5rem 0.8rem !important;
+            border-radius: 8px;
+            transition: var(--smooth-transition);
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            background-color: var(--primary-light);
+            color: var(--primary) !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            padding: 0.8rem;
+            max-width: 350px;
+            max-height: 400px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.2rem;
+            transition: var(--smooth-transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-light);
+        }
+
+        .user-badge {
+            background-color: var(--primary-light);
+            color: var(--primary) !important;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            margin: 2.5rem 0 1.5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-header .lead {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .header-icon {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #d9e8ff 100%);
+            color: var(--primary);
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(47, 128, 237, 0.15);
+        }
+
+        /* Search and Filter Section */
+        .search-filter-container {
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(5px);
+        }
+
+        .search-bar {
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem 0.8rem 3rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: var(--smooth-transition);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(47, 128, 237, 0.1);
+            background-color: #fff;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: var(--smooth-transition);
+            cursor: pointer;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Sort Options */
+        .sort-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: var(--smooth-transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .sort-btn:hover, .sort-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Complaint Tabs */
+        .complaint-tabs {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(5px);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: var(--smooth-transition);
+            border: none;
+            background: transparent;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 8px rgba(47, 128, 237, 0.2);
+        }
+
+        /* Complaint Columns */
+        .complaint-columns {
+            padding: 0 20px 30px 20px;
+        }
+
+        .complaint-box {
+            background: linear-gradient(to bottom, #ffffff 0%, #f9fbfd 100%);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary);
+            transition: var(--smooth-transition);
+            margin: 0 auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .complaint-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .complaint-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .complaint-item {
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: var(--smooth-transition);
+            position: relative;
+        }
+
+        .complaint-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateX(4px);
+        }
+
+        .complaint-item strong {
+            color: #4a5568;
+        }
+
+        .complaint-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: var(--warning);
+            color: #fff;
+        }
+
+        .status-resolved {
+            background-color: var(--success);
+            color: #fff;
+        }
+
+        /* JE Assignment Section */
+        .je-select {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .je-select label {
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .form-select, .form-control {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 500;
+            transition: var(--smooth-transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(47, 128, 237, 0.3);
+        }
+
+        .btn-outline-danger {
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .btn-outline-danger:hover {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(235, 87, 87, 0.3);
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #edf2f7;
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #edf2f7;
+            padding: 1.2rem 1.5rem;
+        }
+
+        #problemImage {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #718096;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+            box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .complaint-box {
+                padding: 25px;
+            }
+            
+            .navbar .d-flex {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .floating-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .complaint-title {
+                font-size: 1.3rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .complaint-box {
+                padding: 20px;
+            }
+            
+            body::before {
+                border-bottom-left-radius: 20% 10%;
+                border-bottom-right-radius: 20% 10%;
+            }
+            
+            .filter-options, .sort-options {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .complaint-item {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        /* Grid layout for complaint items */
+        .complaints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .complaints-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            border: 2px dashed #e2e8f0;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #c5d5e6;
+            margin-bottom: 15px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="background-pattern"></div>
+    <i class="floating-icon fas fa-tools"></i>
+    <i class="floating-icon fas fa-clipboard-list"></i>
+    <i class="floating-icon fas fa-hard-hat"></i>
+    <i class="floating-icon fas fa-building"></i>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE1IDI3LjVDMjEuOTA1NiAyNy41IDI3LjUgMjEuOTA1NiAyNy41IDE1QzI3LjUgOC4wOTQzNiAyMS45MDU2IDIuNSAxNSAyLjVDOC4wOTQzNiAyLjUgMi41IDguMDk0MzYgMi41IDE1QzIuNSAyMS45MDU2IDguMDk0MzYgMjcuNSAxNSAyNy41WiIgc3Ryb2tlPSIjMmY4MGVkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTUgMTVMMjEuNSA4LjVNMTUgMTVMMjEuNSAyMS41TTE1IDE1TDIxLjUgOC41TTE1IDE1TDIxLjUgMjEuNSIgc3Ryb2tlPSIjMmY4MGVkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTUgMTVMOC41IDguNU0xNSAxNUw4LjUgMjEuNU0xNSAxNUw4LjUgOC41TTE1IDE1TDguNSAyMS41IiBzdHJva2U9IiMyZjgwZWQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
+                <span style="font-weight: 600;">Report-It</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-check-circle me-1"></i> Resolved Complaints
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            {% set combined = in_progress_complaints + resolved_complaints %}
+                            {% if combined|length > 0 %}
+                                {% for complaint in combined %}
+                                    <li><span class="dropdown-item text-wrap">{{ complaint[6] }},{{ complaint[0]}}</span></li>
+                                {% endfor %}
+                            {% else %}
+                                <li><span class="dropdown-item text-muted">No complaints found</span></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('profile') }}"><i class="fas fa-user me-1"></i> Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link user-badge"><i class="fas fa-user-hard-hat me-1"></i> {{ session.get('user_name') }} ({{ session.get('user_designation') }})</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="header-icon">
+                <i class="fas fa-user-hard-hat fa-lg"></i>
+            </div>
+            <h2>{{ session.get('user_designation') }} Dashboard</h2>
+            <p class="lead">Assigned Complaints - {{ session.get('user_department') }}</p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-filter-container">
+            <div class="position-relative">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="form-control search-bar" placeholder="Search complaints by keyword, location, or description..." onkeyup="filterComplaints()" />
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn active" onclick="setFilter('all')">All Complaints</button>
+                <button class="filter-btn" onclick="setFilter('description')">By Description</button>
+                <button class="filter-btn" onclick="setFilter('location')">By Location</button>
+            </div>
+            <div class="sort-options">
+                <button class="sort-btn active" onclick="setSort('newest')">Newest First</button>
+                <button class="sort-btn" onclick="setSort('oldest')">Oldest First</button>
+                <button class="sort-btn" onclick="setSort('location')">Sort by Location</button>
+                <button class="sort-btn" onclick="setSort('description')">Sort by Description</button>
+            </div>
+        </div>
+
+        <!-- Complaint Tabs -->
+        <div class="complaint-tabs">
+            <button class="tab-btn active" onclick="switchTab('pending')">
+                <i class="fas fa-tools me-2"></i> Pending Complaints
+                <span class="badge bg-warning ms-2">{{ pending_complaints|length }}</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('resolved')">
+                <i class="fas fa-check-circle me-2"></i> Resolved Complaints
+                <span class="badge bg-success ms-2">{{ resolved_complaints|length }}</span>
+            </button>
+        </div>
+
+        <!-- Complaint Columns -->
+        <div class="complaint-columns">
+            <!-- Pending Complaints Tab -->
+            <div class="tab-content active" id="pending-tab">
+                <div class="complaint-box">
+                    <div class="complaint-title"><i class="fas fa-tools me-2"></i> Pending Complaints</div>
+                    
+                    {% if pending_complaints|length > 0 %}
+                    <div class="complaints-grid">
+                        {% for c in pending_complaints %}
+                        <div class="complaint-item" 
+                             data-id="{{ c[0] }}" 
+                             data-title="{{ c[4] }}" 
+                             data-location="{{ c[10] }}" 
+                             data-description="{{ c[6] }}"
+                             onclick='openComplaintModal({{ c[0]|tojson }}, {{ c[4]|tojson }}, {{ c[8]|tojson }}, {{ c[9]|tojson }}, {{ url_for("static", filename="uploads/" + c[7])|tojson }})'>
+                            <span class="complaint-status status-pending">Pending</span>
+                            <strong>Description:</strong> {{ c[6] }}<br>
+                            <strong>Location:</strong> {{ c[10] }}
+
+                            <!-- JE Assignment Section -->
+                            <div class="je-select mt-3" onclick="event.stopPropagation()">
+                                <form action="{{ url_for('assign_complaint', ticket_id=c[0]) }}" method="POST">
+                                    <div class="mb-2">
+                                        <label for="jeSelect{{ c[0] }}">Assign to:</label>
+                                        <select name="assigned_to" id="jeSelect{{ c[0] }}" class="form-select" required>
+                                            {% for je in je_list %}
+                                                <option value="{{ je[0] }}">{{ je[1] }} ({{ je[2] }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                
+                                    <div class="mb-2">
+                                        <label for="expectedDate{{ c[0] }}">Expected Completion Date:</label>
+                                        <input type="date" class="form-control" name="expected_date" id="expectedDate{{ c[0] }}" required />
+                                    </div>
+                                
+                                    <div class="btn-group">
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-user-check me-1"></i> Assign</button>
+                                        <button type="button" onclick="event.preventDefault(); document.getElementById('rejectForm{{ c[0] }}').submit();" class="btn btn-outline-danger"><i class="fas fa-times me-1"></i> Reject</button>
+                                    </div>
+                                </form>
+                                <form method="POST" action="/reject_complaint/{{ c[0] }}" id="rejectForm{{ c[0] }}" style="display: none;"></form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <p class="text-muted mt-2">No pending complaints at the moment</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Resolved Complaints Tab -->
+            <div class="tab-content" id="resolved-tab">
+                <div class="complaint-box">
+                    <div class="complaint-title"><i class="fas fa-check-circle me-2"></i> Resolved Complaints</div>
+                    
+                    {% if resolved_complaints|length > 0 %}
+                    <div class="complaints-grid">
+                        {% for c in resolved_complaints %}
+                        <div class="complaint-item" 
+                             data-id="{{ c[0] }}" 
+                             data-title="{{ c[4] }}" 
+                             data-location="{{ c[10] }}" 
+                             data-description="{{ c[6] }}"
+                             onclick='openComplaintModal({{ c[0]|tojson }}, {{ c[4]|tojson }}, {{ c[8]|tojson }}, {{ c[9]|tojson }}, {{ url_for("static", filename="uploads/" + c[7])|tojson }})'>
+                            <span class="complaint-status status-resolved">Resolved</span>
+                            <strong>Description:</strong> {{ c[6] }}<br>
+                            <strong>Location:</strong> {{ c[10] }}<br>
+                            <strong>Resolved On:</strong> {{ c[12] if c[12] else "N/A" }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p class="text-muted mt-2">No resolved complaints yet</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div class="modal fade" id="complaintModal" tabindex="-1" aria-labelledby="complaintModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form method="POST" id="resolveForm" enctype="multipart/form-data">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="complaintModalLabel">Complaint Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h5 id="modalComplaintTitle" class="mb-3"></h5>
+                        <p><strong>Location:</strong> <span id="modalComplaintLocation"></span></p>
+                        <div class="mb-4">
+                            <iframe id="mapFrame" width="100%" height="300" style="border:0; border-radius: 12px;" loading="lazy"
+                                allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Problem Image:</strong><br>
+                            <img id="problemImage" src="" class="img-fluid rounded mt-2" alt="Problem Image" style="max-height: 300px;">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Report-It. Built for Government Operations</p>
+        </div>
+    </footer>
+
+    <script>
+    let currentFilter = 'all';
+    let currentSort = 'newest'; // Default sort: newest first
+    
+    function filterComplaints() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const activeTab = document.querySelector('.tab-btn.active').getAttribute('onclick').includes('pending') ? 'pending' : 'resolved';
+        const complaints = document.querySelectorAll(`#${activeTab}-tab .complaint-item`);
+        
+        complaints.forEach(item => {
+            const title = item.getAttribute('data-title').toLowerCase();
+            const location = item.getAttribute('data-location').toLowerCase();
+            const description = item.getAttribute('data-description').toLowerCase();
+            
+            let showItem = false;
+            
+            if (currentFilter === 'all') {
+                showItem = title.includes(input) || location.includes(input) || description.includes(input);
+            } else if (currentFilter === 'description') {
+                showItem = description.includes(input);
+            } else if (currentFilter === 'location') {
+                showItem = location.includes(input);
+            }
+            
+            item.style.display = showItem ? '' : 'none';
+        });
+        
+        // Re-sort after filtering
+        sortComplaints();
+    }
+    
+    function setFilter(filterType) {
+        currentFilter = filterType;
+        
+        // Update active filter button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Re-filter complaints
+        filterComplaints();
+    }
+    
+    function switchTab(tabName) {
+        // Update active tab button
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Show active tab content
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+        
+        // Re-filter complaints for the active tab
+        filterComplaints();
+    }
+
+    // New sorting functionality
+    function setSort(sortType) {
+        currentSort = sortType;
+        
+        // Update active sort button
+        document.querySelectorAll('.sort-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Sort complaints
+        sortComplaints();
+    }
+    
+    function sortComplaints() {
+        const activeTab = document.querySelector('.tab-btn.active').getAttribute('onclick').includes('pending') ? 'pending' : 'resolved';
+        const complaintsContainer = document.querySelector(`#${activeTab}-tab .complaints-grid`);
+        const complaints = Array.from(complaintsContainer.querySelectorAll('.complaint-item'));
+        
+        // Filter out hidden complaints
+        const visibleComplaints = complaints.filter(item => item.style.display !== 'none');
+        
+        // Sort based on current sort type
+        visibleComplaints.sort((a, b) => {
+            switch(currentSort) {
+                case 'newest':
+                    // Since newer complaints have higher IDs in your database
+                    const idA = parseInt(a.getAttribute('data-id'));
+                    const idB = parseInt(b.getAttribute('data-id'));
+                    return idB - idA; // Higher IDs first (newest)
+                
+                case 'oldest':
+                    const idAOld = parseInt(a.getAttribute('data-id'));
+                    const idBOld = parseInt(b.getAttribute('data-id'));
+                    return idAOld - idBOld; // Lower IDs first (oldest)
+                
+                case 'location':
+                    const locationA = a.getAttribute('data-location').toLowerCase();
+                    const locationB = b.getAttribute('data-location').toLowerCase();
+                    return locationA.localeCompare(locationB);
+                
+                case 'description':
+                    const descA = a.getAttribute('data-description').toLowerCase();
+                    const descB = b.getAttribute('data-description').toLowerCase();
+                    return descA.localeCompare(descB);
+                
+                default:
+                    return 0;
+            }
+        });
+        
+        // Re-append complaints in sorted order
+        visibleComplaints.forEach(item => {
+            complaintsContainer.appendChild(item);
+        });
+    }
+
+    function openComplaintModal(ticketId, description, latitude, longitude, imageUrl) {
+        // Populate the modal content dynamically
+        document.getElementById('modalComplaintTitle').innerText = description;
+        document.getElementById('modalComplaintLocation').innerText = `${latitude}, ${longitude}`;
+        document.getElementById('problemImage').src = imageUrl;
+        // Update iframe source for the map
+        document.getElementById('mapFrame').src = `https://maps.google.com/maps?q=${latitude},${longitude}&hl=es;&output=embed`;
+        document.getElementById('resolveForm').action = `/resolve_complaint/${ticketId}`;
+        
+        // Show the modal
+        new bootstrap.Modal(document.getElementById('complaintModal')).show();
+    }
+
+    // Set minimum date for expected completion to today
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        dateInputs.forEach(input => {
+            input.setAttribute('min', today);
+        });
+        
+        // Apply initial sort (newest first)
+        sortComplaints();
+    });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

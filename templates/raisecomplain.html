@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Complaint Portal</title>
+  <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,kn,hi,ta,te,ml', // Add more languages as needed
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ... Your existing extensive CSS goes here ... */
+    /* ... (No changes needed to your CSS) ... */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(rgba(13, 71, 161, 0.85), rgba(13, 71, 161, 0.9)),
+        url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2160&q=80') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #333;
+    }
+
+    /* Animated background overlay */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(25, 118, 210, 0.2) 0%, transparent 25%),
+        radial-gradient(circle at 85% 70%, rgba(30, 136, 229, 0.2) 0%, transparent 25%),
+        radial-gradient(circle at 50% 20%, rgba(13, 71, 161, 0.15) 0%, transparent 25%);
+      overflow: hidden;
+    }
+
+    /* Floating elements */
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .floating-element {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
+      box-shadow: 0 8px 32px rgba(31, 117, 203, 0.15);
+      animation: float 20s infinite linear;
+    }
+
+    .floating-element:nth-child(1) {
+      width: 120px;
+      height: 120px;
+      top: 15%;
+      left: 10%;
+      animation-delay: 0s;
+      animation-duration: 25s;
+    }
+
+    .floating-element:nth-child(2) {
+      width: 80px;
+      height: 80px;
+      top: 70%;
+      right: 10%;
+      animation-delay: -5s;
+      animation-duration: 30s;
+    }
+
+    .floating-element:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      top: 40%;
+      left: 85%;
+      animation-delay: -10s;
+      animation-duration: 35s;
+    }
+
+    .floating-element:nth-child(4) {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 15%;
+      animation-delay: -15s;
+      animation-duration: 28s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.7;
+      }
+      33% {
+        transform: translateY(-30px) rotate(120deg);
+        opacity: 0.9;
+      }
+      66% {
+        transform: translateY(-60px) rotate(240deg);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(0px) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* Grid pattern overlay */
+    .grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 60s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% {
+        transform: translate(0, 0);
+      }
+      100% {
+        transform: translate(50px, 50px);
+      }
+    }
+
+    /* Main content */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 48px;
+      width: 100%;
+      max-width: 1000px;
+      box-shadow:
+        0 0 60px rgba(32, 119, 203, 0.15),
+        0 32px 64px rgba(13, 71, 161, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      animation: cardSlideIn 1s ease-out;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(32, 119, 203, 0.5), rgba(13, 110, 253, 0.5), rgba(66, 153, 225, 0.5), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .main-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      position: relative;
+    }
+
+    .subtitle {
+      color: #546e7a;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .accent-line {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #0d47a1, #1976d2);
+      margin: 24px auto;
+      border-radius: 2px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.1); }
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: sectionFadeIn 0.8s ease-out forwards;
+    }
+
+    .form-section:nth-child(2) { animation-delay: 0.1s; }
+    .form-section:nth-child(3) { animation-delay: 0.2s; }
+    .form-section:nth-child(4) { animation-delay: 0.3s; }
+    .form-section:nth-child(5) { animation-delay: 0.4s; }
+    .form-section:nth-child(6) { animation-delay: 0.5s; }
+    .form-section:nth-child(7) { animation-delay: 0.6s; }
+    .form-section:nth-child(8) { animation-delay: 0.7s; }
+    .form-section:nth-child(9) { animation-delay: 0.8s; }
+
+    @keyframes sectionFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-label {
+      color: #37474f;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.01em;
+    }
+
+    .form-label i {
+      margin-right: 10px;
+      color: #1565c0;
+      width: 18px;
+      font-size: 1.1rem;
+    }
+
+    .form-control, .form-select {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e3f2fd;
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: #37474f;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 6px rgba(21, 101, 192, 0.08);
+    }
+
+    .form-control::placeholder {
+      color: #90a4ae;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.2), 0 8px 32px rgba(21, 101, 192, 0.1);
+      transform: translateY(-2px);
+      color: #37474f;
+    }
+
+    .form-control:hover, .form-select:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #bbdefb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.12);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .file-upload-area {
+      position: relative;
+      border: 2px dashed #bbdefb;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      background: rgba(227, 242, 253, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .file-upload-area:hover {
+      border-color: #1565c0;
+      background: rgba(187, 222, 251, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.15);
+    }
+
+    .file-upload-area.active {
+      border-color: #1565c0;
+      background: rgba(187, 222, 251, 0.7);
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+      color: #1565c0;
+      margin-bottom: 16px;
+    }
+
+    .upload-text {
+      color: #455a64;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .upload-subtext {
+      color: #78909c;
+      font-size: 0.9rem;
+    }
+
+    #map {
+      height: 400px;
+      border-radius: 16px;
+      border: 1px solid #bbdefb;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(21, 101, 192, 0.12);
+      position: relative;
+    }
+
+    .location-status {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: rgba(21, 101, 192, 0.1);
+      border: 1px solid rgba(21, 101, 192, 0.2);
+      border-radius: 12px;
+      color: #1565c0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+
+    .location-status i {
+      margin-right: 12px;
+      font-size: 1.1rem;
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 20px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      width: 100%;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 32px rgba(21, 101, 192, 0.3);
+      letter-spacing: 0.02em;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(21, 101, 192, 0.4);
+    }
+
+    .submit-button:active {
+      transform: translateY(-1px);
+    }
+
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .submit-button:hover::before {
+      left: 100%;
+    }
+
+    /* Sticky progress indicator */
+    .progress-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      position: relative;
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .progress-step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e3f2fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #78909c;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .progress-step.active {
+      background: #1565c0;
+      color: white;
+      box-shadow: 0 0 0 6px rgba(21, 101, 192, 0.2);
+    }
+
+    .progress-step i {
+      font-size: 1.2rem;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      right: 20px;
+      height: 4px;
+      transform: translateY(-50%);
+      background: #e3f2fd;
+      z-index: 1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d47a1, #1976d2);
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 2px;
+    }
+
+    /* Voice to text button styles */
+    .voice-input-container {
+      position: relative;
+    }
+
+    .voice-input-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #1565c0;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .voice-input-btn:hover {
+      background: #0d47a1;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .voice-input-btn.listening {
+      background: #d32f2f;
+      animation: pulse 1.5s infinite;
+    }
+
+    .voice-input-btn:disabled {
+      background: #90a4ae;
+      cursor: not-allowed;
+    }
+
+    .voice-status {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #1565c0;
+      display: flex;
+      align-items: center;
+      min-height: 20px;
+    }
+
+    .voice-status i {
+      margin-right: 6px;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 992px) {
+      .form-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+      }
+
+      .main-title {
+        font-size: 2.8rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .input-group {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      #map {
+        height: 320px;
+      }
+
+      .floating-element {
+        display: none;
+      }
+
+      .progress-container {
+        padding: 12px 15px;
+      }
+
+      .progress-step {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+      }
+
+      .progress-step i {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-container {
+        padding: 20px 15px;
+      }
+
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .main-title {
+        font-size: 2.2rem;
+      }
+
+      .submit-button {
+        padding: 16px 32px;
+        font-size: 1.1rem;
+      }
+
+      .progress-container {
+        padding: 10px 12px;
+      }
+
+      .progress-step {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+      }
+
+      .progress-step i {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      border-radius: 3px;
+    }
+
+    /* Selection colors */
+    ::selection {
+      background: rgba(21, 101, 192, 0.3);
+      color: #37474f;
+    }
+
+    /* Loading animation for dropdown */
+    .loading-department {
+        position: relative;
+    }
+    .loading-department::after {
+        content: '';
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(21, 101, 192, 0.2);
+        border-top-color: #1565c0;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        transform: translateY(-50%);
+    }
+    @keyframes spin {
+        to { transform: translateY(-50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay">
+    <div class="floating-elements">
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+    </div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="main-container">
+    <div class="form-card">
+      <div class="header-section">
+        <h1 class="main-title">Civic Portal</h1>
+        <p class="subtitle">Report issues. Drive change. Build community.</p>
+        <div class="accent-line"></div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-step active">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="progress-step">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="progress-step">
+          <i class="fas fa-camera"></i>
+        </div>
+        <div class="progress-step">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="progress-step">
+          <i class="fas fa-paper-plane"></i>
+        </div>
+      </div>
+
+      <form action="/subcomplaint" method="POST" enctype="multipart/form-data" id="complaintForm">
+        <div class="form-section">
+          <div class="input-group">
+            <div>
+              <label class="form-label">
+                <i class="fas fa-user-circle"></i>
+                Full Name
+              </label>
+              <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div>
+              <label class="form-label">
+                <i class="fas fa-mobile-alt"></i>
+                Phone Number
+              </label>
+              <input type="tel" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-at"></i>
+            Email Address
+          </label>
+          <input type="email" name="email" class="form-control" placeholder="your.email@domain.com" required>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-building-columns"></i>
+            Responsible Department
+          </label>
+          <select name="category" id="categorySelect" class="form-select" required>
+            <option value="">Choose the relevant department</option>
+            <option value="Town Planning Department (City Development)">Town Planning Department (City Development)</option>
+            <option value="Panchayat Raj Department (Village Administration)">Panchayat Raj Department (Village Administration)</option>
+            <option value="KPTCL (Electricity)">KPTCL (Electricity)</option>
+            <option value="KUWSDB (Water Supply & Drainage)">KUWSDB (Water Supply & Drainage)</option>
+            <option value="KSRTC (Bus Transport)">KSRTC (Bus Transport)</option>
+            <option value="PWD (Roads & Buildings)">PWD (Roads & Buildings)</option>
+            <option value="Health Department">Health Department (Hospitals & Sanitation)</option>
+            <option value="Forest Department (Trees, Lakes, Parks)">Forest Department (Trees, Lakes, Parks)</option>
+          
+          </select>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-calendar-days"></i>
+            Date of Complaint
+          </label>
+          <input type="text" id="date" name="date" class="form-control" required>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-pen-to-square"></i>
+            Issue Description
+          </label>
+          <div class="voice-input-container">
+            <textarea name="description" id="description" class="form-control" rows="4" placeholder="Describe the civic issue or click the microphone to speak..." required></textarea>
+            <button type="button" class="voice-input-btn" id="voiceBtn" title="Click to start voice input">
+              <i class="fas fa-microphone"></i>
+            </button>
+          </div>
+          <div class="voice-status" id="voiceStatus"></div>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-camera-retro"></i>
+            Upload Picture
+          </label>
+          <div class="file-upload-area" id="fileUploadArea">
+            <input type="file" name="image" id="fileInput" accept="image/*" style="display: none;" required>
+            <div class="upload-icon">
+              <i class="fas fa-cloud-upload-alt" id="uploadIcon"></i>
+            </div>
+            <div class="upload-text" id="uploadText">Click to upload image</div>
+            <div class="upload-subtext">PNG, JPG up to 10MB</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="form-label">
+            <i class="fas fa-location-dot"></i>
+            Issue Location
+          </label>
+          <div id="map"></div>
+          <input type="hidden" name="latitude" id="latitude">
+          <input type="hidden" name="longitude" id="longitude">
+          <input type="hidden" name="address" id="address">
+          <div class="location-status" id="locationStatus">
+            <i class="fas fa-crosshairs" id="locationIcon"></i>
+            <span id="locationText">Detecting your current location...</span>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <button type="submit" class="submit-button" id="submitButton">
+            <i class="fas fa-paper-plane" style="margin-right: 12px;"></i>
+            Submit Complaint
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  
+
+  <script>
+    function setLanguage(lang) {
+      fetch(`/set_language/${lang}`)
+        .then(() => {
+          window.location.reload();  // reload current page after setting language
+        });
+    }
+
+    // Initialize date picker
+    flatpickr("#date", {
+      dateFormat: "Y-m-d",
+      maxDate: "today",
+      theme: "light",
+      defaultDate: "today" // Set default date to today
+    });
+
+    // Voice to text functionality
+    const voiceBtn = document.getElementById('voiceBtn');
+const descriptionTextarea = document.getElementById('description');
+const voiceStatus = document.getElementById('voiceStatus');
+
+let recognition = null;
+let isListening = false;
+
+// Check if browser supports speech recognition
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  
+  recognition.continuous = false;     // single phrase at a time (best for accuracy)
+  recognition.interimResults = true;
+  recognition.lang = 'en-US';
+
+  recognition.onstart = function () {
+    isListening = true;
+    voiceBtn.classList.add('listening');
+    voiceStatus.innerHTML = '<i class="fas fa-circle" style="color: #d32f2f;"></i> Listening... Speak now';
+  };
+
+  recognition.onresult = function (event) {
+    let interimTranscript = '';
+    let finalTranscript = '';
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        finalTranscript += transcript;
+      } else {
+        interimTranscript += transcript;
+      }
+    }
+
+    // ✅ Append final transcript properly
+    if (finalTranscript.trim() !== "") {
+      descriptionTextarea.value += finalTranscript + " ";
+    }
+
+    // ✅ Show user what the system is hearing live
+    if (interimTranscript) {
+      voiceStatus.innerHTML =
+        `<i class="fas fa-circle" style="color:#ff9800;"></i> Heard: "${interimTranscript}"`;
+    }
+  };
+
+  recognition.onerror = function (event) {
+    console.error('Speech recognition error:', event.error);
+    voiceStatus.innerHTML =
+      `<i class="fas fa-exclamation-triangle" style="color:#d32f2f;"></i> Error: ${event.error}`;
+    stopListening();
+  };
+
+  recognition.onend = function () {
+    // ✅ Automatically restart if user didn’t stop manually
+    if (isListening) {
+      recognition.start();
+    }
+
+    voiceStatus.innerHTML =
+      '<i class="fas fa-info-circle" style="color:#1565c0;"></i> Ready for next input...';
+  };
+
+} else {
+  // Browser doesn't support speech recognition
+  voiceBtn.disabled = true;
+  voiceBtn.title = "Speech recognition not supported";
+  voiceStatus.innerHTML =
+    '<i class="fas fa-exclamation-triangle" style="color:#ff9800;"></i> Voice input not supported';
+}
+
+function startListening() {
+  if (recognition && !isListening) {
+    isListening = true;
+    recognition.start();
+  }
+}
+
+function stopListening() {
+  if (recognition && isListening) {
+    isListening = false;
+    recognition.stop();
+    voiceBtn.classList.remove('listening');
+  }
+}
+
+voiceBtn.addEventListener('click', function () {
+  if (isListening) {
+    stopListening();
+  } else {
+    startListening();
+  }
+});
+
+
+    // File upload handling
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const uploadIcon = document.getElementById('uploadIcon');
+    const uploadText = document.getElementById('uploadText');
+
+    fileUploadArea.addEventListener('click', () => fileInput.click());
+
+    // Drag and drop events
+    fileUploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUploadArea.classList.add('active');
+    });
+    fileUploadArea.addEventListener('dragleave', () => {
+      fileUploadArea.classList.remove('active');
+    });
+    fileUploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUploadArea.classList.remove('active');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        // Manually trigger the 'change' event
+        const changeEvent = new Event('change');
+        fileInput.dispatchEvent(changeEvent);
+      }
+    });
+
+    fileInput.addEventListener('change', function(e) {
+      if (e.target.files.length > 0) {
+        const file = e.target.files[0];
+        updateFileDisplay(file);
+        // --- MODIFICATION 2: TRIGGER AI ANALYSIS ON FILE CHANGE ---
+        runAIAnalysis(file);
+      }
+    });
+
+    function updateFileDisplay(file) {
+      uploadIcon.className = 'fas fa-check-circle';
+      uploadText.textContent = `Selected: ${file.name}`;
+      fileUploadArea.style.borderColor = '#1565c0';
+      fileUploadArea.style.background = 'rgba(187, 222, 251, 0.7)';
+    }
+
+    // --- MODIFICATION 3: NEW FUNCTION FOR AI ANALYSIS ---
+    function runAIAnalysis(file) {
+        const categorySelect = document.getElementById('categorySelect');
+        const parentDiv = categorySelect.parentElement;
+
+        // Show loading state
+        parentDiv.classList.add('loading-department');
+        categorySelect.disabled = true;
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        // Fetch prediction from the server
+        fetch('/analyze-image', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.department) {
+                categorySelect.value = data.department;
+
+                // Create a small notification for the user
+                const aiNotice = document.createElement('div');
+                aiNotice.innerHTML = `🤖 AI Suggestion: <strong>${data.department}</strong>`;
+                aiNotice.style.cssText = 'background-color: #e7f5ff; padding: 10px; border-left: 5px solid #007bff; border-radius: 5px; margin: 10px 0 0 0; font-size: 0.9rem;';
+                
+                // Remove old notice if it exists
+                const oldNotice = parentDiv.querySelector('.ai-notice');
+                if(oldNotice) oldNotice.remove();
+                aiNotice.classList.add('ai-notice');
+
+                // Add the new notice after the dropdown
+                categorySelect.insertAdjacentElement('afterend', aiNotice);
+            }
+        })
+        .catch(error => {
+            console.error('Error during AI analysis:', error);
+            // Optionally, notify the user of the error
+        })
+        .finally(() => {
+            // Restore normal state
+            parentDiv.classList.remove('loading-department');
+            categorySelect.disabled = false;
+        });
+    }
+
+    // --- END OF MODIFICATIONS ---
+
+    // Map functionality (no changes needed)
+    let map;
+    let marker;
+
+    function updateLocation(lat, lng) {
+      document.getElementById("latitude").value = lat;
+      document.getElementById("longitude").value = lng;
+      
+      const statusElement = document.getElementById("locationStatus");
+      const textElement = document.getElementById("locationText");
+      const iconElement = document.getElementById("locationIcon");
+
+      iconElement.className = 'fas fa-spinner fa-spin';
+      textElement.textContent = 'Getting address...';
+
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
+        .then(res => res.json())
+        .then(data => {
+          const address = data.display_name || "Address not found";
+          document.getElementById("address").value = address;
+          iconElement.className = 'fas fa-map-marker-alt';
+          textElement.textContent = address;
+        })
+        .catch(() => {
+          iconElement.className = 'fas fa-exclamation-triangle';
+          textElement.textContent = 'Could not fetch address';
+        });
+    }
+
+    function initMap(lat, lng) {
+      map = L.map('map').setView([lat, lng], 15);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      const customIcon = L.divIcon({
+        html: '<div style="width: 24px; height: 24px; background: linear-gradient(135deg, #0d47a1, #1976d2); border: 3px solid white; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.3);"></div>',
+        iconSize: [24, 24],
+        className: 'custom-marker'
+      });
+
+      marker = L.marker([lat, lng], { icon: customIcon, draggable: true }).addTo(map);
+      updateLocation(lat, lng);
+
+      map.on('click', function(e) {
+        marker.setLatLng([e.latlng.lat, e.latlng.lng]);
+        updateLocation(e.latlng.lat, e.latlng.lng);
+      });
+      
+      marker.on('dragend', function(e) {
+        const newLatLng = e.target.getLatLng();
+        updateLocation(newLatLng.lat, newLatLng.lng);
+      });
+    }
+
+    // Initialize geolocation
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+      (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      initMap(lat, lng); // ✅ Use actual device location
+    },
+    () => {
+      // Fallback to Bengaluru only if GPS fails
+      document.getElementById("locationText").textContent = "Click on map to select location";
+      document.getElementById("locationIcon").className = 'fas fa-info-circle';
+      initMap(12.9716, 77.5946);
+    }
+    );
+    } else {
+      initMap(12.9716, 77.5946); // Fallback for browsers without geolocation
+    }
+
+
+    // Form submission
+    document.getElementById('complaintForm').addEventListener('submit', function(e) {
+      const submitBtn = document.getElementById('submitButton');
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 12px;"></i>Processing...';
+      submitBtn.disabled = true;
+    });
+
+    // Progress indicator update
+    const formSections = document.querySelectorAll('.form-section');
+    const progressSteps = document.querySelectorAll('.progress-step');
+    const progressFill = document.getElementById('progressFill');
+    
+    function updateProgress() {
+      let visibleSectionIndex = 0;
+      
+      formSections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight / 2) {
+          visibleSectionIndex = index;
+        }
+      });
+      
+      // Update progress steps
+      progressSteps.forEach((step, index) => {
+        // A simple map to align sections to progress steps
+        const sectionToStepMap = [0, 0, 1, 2, 2, 3, 3, 4]; // Map sections to steps
+        const currentStep = sectionToStepMap[visibleSectionIndex] || 0;
+        
+        if (index <= currentStep) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+      
+      // Update progress bar
+      const progressPercentage = (visibleSectionIndex / (formSections.length - 1)) * 100;
+      progressFill.style.width = `${progressPercentage}%`;
+    }
+    
+    // Initial progress update
+    updateProgress();
+    
+    // Update progress on scroll
+    window.addEventListener('scroll', updateProgress);
+    
+    // Add subtle hover effects to form elements
+    document.querySelectorAll('.form-control, .form-select').forEach(element => {
+      element.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'translateY(-1px)';
+      });
+      
+      element.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>

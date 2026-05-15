@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report-It | Civic Issue Reporting Platform</title>
+  <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,kn,hi,ta,te,ml', // Add more languages as needed
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d7a;
+      --secondary: #00b4d8;
+      --accent: #ff6b35;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Hot Complaints Banner */
+    .breaking-news {
+      background: #ff3b30;
+      color: white;
+      padding: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 999;
+      margin-top: 76px; /* Account for fixed navbar */
+    }
+    .breaking-news span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 18s linear infinite;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 86, 179, 0.95) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 2rem;
+      background: rgba(0, 86, 179, 0.98) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.5rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--secondary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .logo {
+      height: 50px;
+      transition: var(--transition);
+      filter: brightness(0) invert(1);
+    }
+
+    .logo:hover {
+      transform: rotate(-5deg) scale(1.1);
+    }
+
+    /* Google Translate Styling */
+    #google_translate_element {
+      position: relative;
+      margin-left: 1rem;
+    }
+
+    .goog-te-gadget {
+      font-family: 'Poppins', sans-serif !important;
+      color: white !important;
+    }
+
+    .goog-te-gadget-simple {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 50px !important;
+      padding: 6px 15px !important;
+      font-size: 14px !important;
+      font-weight: 500;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: var(--transition);
+    }
+
+    .goog-te-gadget-simple:hover {
+      background-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .goog-te-menu-value {
+      color: white !important;
+    }
+
+    .goog-te-menu-value span {
+      color: white !important;
+    }
+
+    .goog-te-menu-value span:first-child {
+      display: none !important;
+    }
+
+    .goog-te-menu-value span:last-child::before {
+      content: "🌐 ";
+      margin-right: 5px;
+    }
+
+    .goog-te-menu-value span:last-child::after {
+      content: " ▼";
+      font-size: 10px;
+    }
+
+    /* Hide the Google Translate top bar */
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    /* Hide the Google Translate attribution */
+    .goog-logo-link {
+      display: none !important;
+    }
+
+    .goog-te-gadget span a[href] {
+      display: none !important;
+    }
+
+    /* Style the dropdown options */
+    .goog-te-menu2 {
+      background-color: white !important;
+      border-radius: 10px !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+      border: none !important;
+      overflow: hidden;
+    }
+
+    .goog-te-menu2-item {
+      padding: 10px 15px !important;
+      font-family: 'Poppins', sans-serif !important;
+      color: var(--dark) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+      transition: var(--transition);
+    }
+
+    .goog-te-menu2-item:hover {
+      background-color: rgba(0, 180, 216, 0.1) !important;
+      color: var(--primary) !important;
+    }
+
+    .goog-te-menu2-item div {
+      color: inherit !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 180px 20px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .main-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .main-buttons .btn {
+      min-width: 220px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+
+    .main-buttons .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-buttons .btn-primary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .main-buttons .btn-primary:hover {
+      background: #00a2c3;
+    }
+
+    .main-buttons .btn-outline-light {
+      border: 2px solid white;
+      background: transparent;
+    }
+
+    .main-buttons .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 100px 20px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      color: var(--primary-dark);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 5px;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      border-radius: 5px;
+    }
+
+    /* About Section */
+    #about {
+      background-color: white;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-image {
+      flex: 1;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .about-image:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Government Section */
+    #government {
+      background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+    }
+
+    .government-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .government-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .government-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      transition: var(--transition);
+    }
+
+    .government-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .government-card h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Features Section */
+    #features {
+      background-color: white;
+    }
+
+    .features-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 180, 216, 0.3);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Stats Section */
+    #stats {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-number i {
+      margin-right: 15px;
+      font-size: 2.5rem;
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Testimonials */
+    #testimonials {
+      background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      margin: 20px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 5rem;
+      color: rgba(0, 180, 216, 0.1);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .author-info h4 {
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .author-info p {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-bottom: 0;
+    }
+
+    /* Contact Section */
+    #contact {
+      background-color: white;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 60px 0 20px;
+      position: relative;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      height: 50px;
+      margin-bottom: 20px;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-links h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-links h3::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      bottom: -8px;
+      left: 0;
+      background: var(--secondary);
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Chatbot Styles */
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chatbot-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 180, 216, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+      animation: pulse 2s infinite;
+    }
+
+    .chatbot-icon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(0, 180, 216, 0.4);
+    }
+
+    .chatbot-popup {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 350px;
+      height: 500px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+      z-index: 1001;
+      display: none;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .chatbot-popup.active {
+      display: block;
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .chatbot-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .chatbot-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chatbot-close:hover {
+      transform: scale(1.1);
+    }
+
+    .chatbot-body {
+      height: calc(100% - 120px);
+      padding: 20px;
+      overflow-y: auto;
+      background: #f8f9fa;
+    }
+
+    .chatbot-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: white;
+      border-top: 1px solid #e9ecef;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chatbot-input {
+      flex: 1;
+      border: 1px solid #e9ecef;
+      border-radius: 50px;
+      padding: 10px 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .chatbot-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .chatbot-send {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chatbot-send:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .chatbot-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .chatbot-overlay.active {
+      display: block;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(0, 180, 216, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 180, 216, 0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .section {
+        padding: 80px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 150px 20px 80px;
+        min-height: auto;
+      }
+      
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      
+      .main-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .main-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .chatbot-popup {
+        width: 90%;
+        right: 5%;
+        height: 70vh;
+      }
+      
+      #google_translate_element {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+
+      .breaking-news {
+        margin-top: 66px; /* Adjusted for smaller navbar */
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+      
+      .logo {
+        height: 40px;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .chatbot-container {
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .chatbot-popup {
+        bottom: 80px;
+      }
+
+      .breaking-news {
+        margin-top: 62px; /* Further adjustment for mobile */
+        font-size: 14px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/static/govt1.jpg" class="logo me-2" alt="Report-It Logo">
+        <span class="fw-bold">Report-It</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#government">Government</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('track') }}">Track</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+        <div class="ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center">
+          <div id="google_translate_element"></div>
+          <a href="{{ url_for('auth') }}" class="btn btn-sm btn-outline-light me-2">Authority Login</a>
+          <a href="{{ url_for('complain') }}" class="btn btn-sm btn-primary">Report Issue</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hot Complaints Banner -->
+  {% if hot_spots %}
+  <div class="breaking-news">
+    <span>
+      {% for address, count in hot_spots %}
+        ⚠️ {{ count }} complaints reported from {{ address }}! &nbsp;&nbsp;&nbsp;
+      {% endfor %}
+    </span>
+  </div>
+  {% endif %}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Voice Matters in Shaping Karnataka</h1>
+      <p>Report civic issues in real-time and track their resolution with complete transparency. Together, we can build better communities.</p>
+      <div class="main-buttons">
+        <a href="{{ url_for('complain') }}" class="btn btn-primary btn-lg">
+          <i class="fas fa-exclamation-circle me-2"></i> Report an Issue
+        </a>
+        <a href="{{ url_for('track') }}" class="btn btn-outline-light btn-lg">
+          <i class="fas fa-search me-2"></i> Track Complaint
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Report-It</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p class="lead">Report-It is a revolutionary civic engagement platform designed to bridge the gap between citizens and local government.</p>
+          <p>Our mission is to empower every citizen of Karnataka with the tools to easily report problems like potholes, garbage accumulation, water leakage, streetlight outages, and other civic issues that affect daily life.</p>
+          <p>With advanced features including real-time status tracking, precise location tagging, and intelligent department routing, Report-It ensures that civic problems are addressed efficiently and transparently by the concerned authorities.</p>
+          <div class="mt-4">
+            <a href="#features" class="btn btn-outline-primary">Explore Features</a>
+          </div>
+        </div>
+        <div class="about-image floating">
+          <img src="/static/logo.jpeg" alt="About Report-It" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Report-It?</h2>
+      <p class="text-center lead mb-5">Experience the most comprehensive civic issue reporting platform in Karnataka</p>
+      
+      <div class="features-container">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Quick Reporting</h3>
+          <p>Report any civic issue in under 60 seconds with our intuitive interface and smart categorization.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h3>Precise Location</h3>
+          <p>Pinpoint exact locations with our advanced mapping technology for faster issue resolution.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h3>Real-time Updates</h3>
+          <p>Receive instant notifications about your complaint status and resolution progress.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Performance Analytics</h3>
+          <p>Track department response times and resolution rates for complete transparency.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>Media Attachments</h3>
+          <p>Upload photos and videos to provide clear evidence of the issues you're reporting.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Community Engagement</h3>
+          <p>See what issues others are reporting in your area and support important causes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section id="stats" class="section">
+    <div class="container">
+      <h2 class="text-white mb-5">Report-It in Numbers</h2>
+      
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-users"></i>
+            250K+
+          </div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-exclamation-circle"></i>
+            1.2M+
+          </div>
+          <div class="stat-label">Issues Reported</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-check-circle"></i>
+            85%
+          </div>
+          <div class="stat-label">Resolution Rate</div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-number">
+            <i class="fas fa-clock"></i>
+            3.2 Days
+          </div>
+          <div class="stat-label">Avg. Resolution Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Government Section -->
+  <section id="government" class="section">
+    <div class="container">
+      <h2 class="section-title">Government of Karnataka Initiative</h2>
+      <p class="text-center lead mb-5">A collaborative effort to enhance civic responsiveness and governance</p>
+      
+      <div class="row">
+        <div class="col-lg-6 mb-4">
+          <div class="government-card">
+            <img src="/static/govtlanding.jpg" alt="Government Initiative" class="img-fluid">
+            <h3>Transparent Governance</h3>
+            <p>This platform represents the Government of Karnataka's commitment to transparent, accountable, and responsive governance. By leveraging technology, we're creating direct channels for citizen participation in civic improvement.</p>
+            <p>Our vision is a cleaner, safer, and better-connected Karnataka where every citizen's voice contributes to positive change and development.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+          <div class="government-card">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop" alt="Smart Cities" class="img-fluid">
+            <h3>Smart Cities Mission</h3>
+            <p>Report-It is aligned with the national Smart Cities Mission, using technology to create sustainable and citizen-friendly urban ecosystems across Karnataka.</p>
+            <p>The platform integrates with various government departments including Public Works, Municipal Corporations, Electricity Boards, and Water Supply departments for comprehensive issue resolution.</p>
+            <div class="mt-auto pt-3">
+              <a href="#" class="btn btn-outline-primary">Learn About Smart Cities</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 class="section-title">What People Are Saying</h2>
+      <p class="text-center lead mb-5">Hear from citizens who've made a difference in their communities</p>
+      
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "I reported a dangerous pothole near my child's school through Report-It, and it was fixed within 48 hours! The tracking feature kept me updated throughout the process."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Priya K.">
+              <div class="author-info">
+                <h4>Priya K.</h4>
+                <p>Resident, Bengaluru</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "As a senior citizen, I appreciate how easy Report-It is to use. The voice reporting option helped me report a streetlight outage without typing anything."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="Ramesh P.">
+              <div class="author-info">
+                <h4>Ramesh P.</h4>
+                <p>Resident, Mysuru</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Our neighborhood's garbage collection issues were resolved within a week after multiple reports through this platform. The collective reporting feature really works!"
+            </div>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Ananya S.">
+              <div class="author-info">
+                <h4>Ananya S.</h4>
+                <p>Resident, Hubli</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="text-center lead mb-5">We're here to help with any questions about Report-It</p>
+      
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Our Office</h3>
+              <p>Department of Civic Engagement<br>Government of Karnataka<br>Bengaluru - 560001</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Phone Support</h3>
+              <p>+91 80 2222 5555<br>Mon-Fri, 9AM-6PM</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Email Us</h3>
+              <p>support@reportit.karnataka.gov.in<br>helpdesk@reportit.karnataka.gov.in</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="Your Email" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Subject">
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <img src="/static/govt1.jpg" alt="Report-It Logo" class="footer-logo">
+          <p>Report-It is an initiative of the Government of Karnataka to enhance civic engagement and improve public services through technology and citizen participation.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#government">Government</a></li>
+            <li><a href="{{ url_for('track') }}">Track Complaint</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Department Contacts</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Departments</h3>
+          <ul>
+            <li><a href="#">BBMP</a></li>
+            <li><a href="#">BESCOM</a></li>
+            <li><a href="#">BWSSB</a></li>
+            <li><a href="#">Public Works</a></li>
+            <li><a href="#">Urban Development</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Report-It. All rights reserved. | A Government of Karnataka Initiative</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chatbot Container -->
+  <div class="chatbot-container">
+    <div class="chatbot-icon" id="chatbotIcon">
+      <i class="fas fa-robot"></i>
+    </div>
+  </div>
+
+  <!-- Chatbot Popup -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <div class="chatbot-header">
+      <h3>Report-It Assistant</h3>
+      <button class="chatbot-close" id="chatbotClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chat-message bot-message">
+        <p>Hello! I'm your Report-It assistant. How can I help you today?</p>
+      </div>
+    </div>
+    <div class="chatbot-footer">
+      <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message...">
+      <button class="chatbot-send" id="chatbotSend">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Overlay -->
+  <div class="chatbot-overlay" id="chatbotOverlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Animate elements when they come into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    document.querySelectorAll('.feature-card, .stat-item, .testimonial-card').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Hero background animation
+    const hero = document.querySelector('.hero');
+    const colors = [
+      'linear-gradient(135deg, #00509e, #003f7f)',
+      'linear-gradient(135deg, #0077b6, #00b4d8)',
+      'linear-gradient(135deg, #264653, #2a9d8f)',
+      'linear-gradient(135deg, #1e3c72, #2a5298)',
+      'linear-gradient(135deg, #3a0ca3, #7209b7)'
+    ];
+    let currentColor = 0;
+
+    setInterval(() => {
+      hero.style.background = colors[currentColor];
+      currentColor = (currentColor + 1) % colors.length;
+    }, 8000);
+
+    // Chatbot functionality
+    const chatbotIcon = document.getElementById('chatbotIcon');
+    const chatbotPopup = document.getElementById('chatbotPopup');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotOverlay = document.getElementById('chatbotOverlay');
+    const chatbotSend = document.getElementById('chatbotSend');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotBody = document.getElementById('chatbotBody');
+
+    // Open chatbot
+    chatbotIcon.addEventListener('click', function() {
+      chatbotPopup.classList.add('active');
+      chatbotOverlay.classList.add('active');
+      chatbotInput.focus();
+    });
+
+    // Close chatbot
+    chatbotClose.addEventListener('click', function() {
+      chatbotPopup.classList.remove('active');
+      chatbotOverlay.classList.remove('active');
+    });
+
+    // Close chatbot when clicking overlay
+    chatbotOverlay.addEventListener('click', function() {
+      chatbotPopup.classList.remove('active');
+      chatbotOverlay.classList.remove('active');
+    });
+
+    // Send message
+    chatbotSend.addEventListener('click', sendMessage);
+    chatbotInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    function sendMessage() {
+      const message = chatbotInput.value.trim();
+      if (message === '') return;
+
+      // Add user message
+      addMessage(message, 'user');
+      chatbotInput.value = '';
+
+      // Simulate bot response
+      setTimeout(() => {
+        const botResponse = getBotResponse(message);
+        addMessage(botResponse, 'bot');
+      }, 1000);
+    }
+
+    function addMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${sender}-message`;
+      
+      const messageP = document.createElement('p');
+      messageP.textContent = text;
+      
+      messageDiv.appendChild(messageP);
+      chatbotBody.appendChild(messageDiv);
+      
+      // Scroll to bottom
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function getBotResponse(message) {
+      const lowerMessage = message.toLowerCase();
+      
+      // Check for Kannada keywords first
+      if ( lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+        return "Hello! How can I help you with Report-It today?!";
+      } else if (lowerMessage.includes('report') || lowerMessage.includes('issue')) {
+        return "To report a problem, click the 'Report a Problem' button on our homepage. You will be guided through a simple process to submit your complaint.";
+      } else if (lowerMessage.includes('track') || lowerMessage.includes('status')) {
+        return "You can track the status of your complaint by clicking on the 'Track Complaint' button. You will need your complaint reference number.";
+      } else if (lowerMessage.includes('contact') || lowerMessage.includes('help')) {
+        return "You can contact us during business hours (Mon-Fri, 9AM-6PM) by emailing support@reportit.karnataka.gov.in or calling +91 80 2222 5555.";
+      } else if (lowerMessage.includes('thank')) {
+        return "Welcome! What else can I help you with?";
+      } else {
+        // Default response in Kannada if no specific match
+        const currentLang = document.getElementById('languageSelect').value;
+        if (currentLang === 'kn') {
+          return "ನಾನು ರಿಪೋರ್ಟ್-ಇಟ್ನೊಂದಿಗೆ ಸಹಾಯ ಮಾಡಲು ಇಲ್ಲಿದ್ದೇನೆ. ನೀವು ಸಮಸ್ಯೆಗಳನ್ನು ವರದಿ ಮಾಡುವುದು, ಫಿರ್ಯಾದಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು ಅಥವಾ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸುವುದು ಬಗ್ಗೆ ನನ್ನನ್ನು ಕೇಳಬಹುದು.";
+        } else {
+          return "I'm here to help with Report-It. You can ask me about reporting issues, tracking complaints, or contacting support.";
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>

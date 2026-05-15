@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Submitted Successfully</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(245, 250, 255, 0.9), rgba(245, 250, 255, 0.9)), 
+                  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" stroke="%23e6f2ff" stroke-width="2" x="10" y="10" width="80" height="80" /></svg>');
+      background-size: 400px;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    
+    .container {
+      max-width: 1200px;
+    }
+    
+    .success-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 82, 204, 0.15);
+      overflow: hidden;
+      margin: 40px auto;
+      width: 95%;
+    }
+    
+    .header-section {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+    }
+    
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    .content-section {
+      padding: 40px;
+    }
+    
+    .ticket-id {
+      background: #f0f9ff;
+      border-left: 5px solid #0066cc;
+      padding: 15px;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      margin: 25px 0;
+    }
+    
+    .info-box {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .next-steps {
+      margin-top: 30px;
+    }
+    
+    .step {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    
+    .step-number {
+      background: #0066cc;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .action-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #0066cc, #004d99);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+    }
+    
+    .btn-outline-primary {
+      border: 2px solid #0066cc;
+      color: #0066cc;
+      padding: 10px 25px;
+      border-radius: 50px;
+      background: transparent;
+    }
+    
+    .support-info {
+      background: linear-gradient(135deg, #f0f9ff, #e6f2ff);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      .content-section {
+        padding: 25px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="success-card">
+      <div class="header-section">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h1 class="display-4 fw-bold">Complaint Submitted Successfully!</h1>
+      </div>
+      
+      <div class="content-section">
+        <p class="lead">Thank you, <strong class="text-primary">{{ name }}</strong>. We've received your complaint and our team is already working on it.</p>
+        
+        <div class="ticket-id">
+          <strong>Your Complaint Ticket ID:</strong> 
+          <code class="fs-4 ms-2 text-dark">{{ ticket_id }}</code>
+        </div>
+        
+        <div class="alert alert-warning" role="alert">
+          <i class="fas fa-exclamation-circle me-2"></i>
+          <strong>Important:</strong> Please save this ID for future reference and tracking.
+        </div>
+        
+        <div class="info-box">
+          <h4><i class="fas fa-info-circle me-2 text-info"></i> What happens next?</h4>
+          <p class="mb-0">Our support team will review your complaint and contact you within 24-48 hours. You can use your Ticket ID to track the status of your complaint.</p>
+        </div>
+        
+        <div class="next-steps">
+          <h4 class="mb-4"><i class="fas fa-list-ol me-2 text-primary"></i> Next Steps</h4>
+          
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>You'll receive a confirmation email with your Ticket ID</div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>Our team will review your complaint</div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>We'll contact you for any additional information if needed</div>
+          </div>
+          
+          <div class="step">
+            <div class="step-number">4</div>
+            <div>You'll receive regular updates until resolution</div>
+          </div>
+        </div>
+        
+        <div class="action-buttons">
+          <a href="{{ url_for('home') }}">
+          <button class="btn btn-outline-primary">
+            <i class="fas fa-home me-2"></i> Return to Home
+          </button>
+          </a>
+        </div>
+
+        
+        <div class="support-info">
+          <h5><i class="fas fa-headset me-2 text-primary"></i> Need Immediate Assistance?</h5>
+          <p class="mb-1">Call our support team: <strong>1-800-123-HELP</strong></p>
+          <p class="mb-0">Email: <strong>support@company.com</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+</body>
+</html>

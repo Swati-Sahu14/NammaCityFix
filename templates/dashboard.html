@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ department }} Department — Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet (Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body { background: #f5f7fb; }
+    .page-title { text-align:center; margin: 24px 0 6px; font-weight: 700; }
+    .page-subtitle { text-align:center; color:#6c757d; margin-bottom: 24px; }
+    .card-stat { border: 0; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    .card-stat .card-body { padding: 22px; }
+    .card-stat h6 { font-weight: 600; color:#6c757d; text-transform: uppercase; letter-spacing: .5px; }
+    .card-stat .value { font-size: 32px; font-weight: 800; margin-top: 6px; }
+    .chart-card { border:0; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    #map { width: 100%; height: 420px; border-radius: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <h2 class="page-title">{{ department }} Department Dashboard</h2>
+  <p class="page-subtitle">At-a-glance metrics, trends, and geospatial insights</p>
+
+  <!-- KPI Cards -->
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card card-stat">
+          <div class="card-body text-center">
+            <h6>Total Complaints</h6>
+            <div class="value text-primary">{{ total_count }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat">
+          <div class="card-body text-center">
+            <h6>Pending</h6>
+            <div class="value text-warning">{{ pending_count }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat">
+          <div class="card-body text-center">
+            <h6>In Progress</h6>
+            <div class="value text-info">{{ inprogress_count }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat">
+          <div class="card-body text-center">
+            <h6>Resolved</h6>
+            <div class="value text-success">{{ resolved_count }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mt-1">
+      <div class="col-lg-7">
+        <div class="card chart-card">
+          <div class="card-body">
+            <h5 class="card-title text-center mb-3">Complaints in Last 30 Days</h5>
+            <canvas id="tsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card chart-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-center mb-3">Status Distribution</h5>
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JE Performance + Map -->
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card chart-card">
+          <div class="card-body">
+            <h5 class="card-title text-center mb-3">JE Performance</h5>
+            <canvas id="jeBar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card chart-card">
+          <div class="card-body">
+            <h5 class="card-title text-center mb-3">Complaint Locations (latest 200)</h5>
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back button -->
+    <div class="row mt-4 mb-5">
+      <div class="col text-center">
+        <a href="{{ url_for('deptweb') }}" class="btn btn-outline-secondary">Back to Department Page</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Data from Flask
+  const dates30 = {{ dates_30|tojson }};
+  const series30 = {{ series_30|tojson }};
+
+  const pendingCount = {{ pending_count }};
+  const inprogressCount = {{ inprogress_count }};
+  const resolvedCount = {{ resolved_count }};
+
+  const jeLabels = {{ je_labels|tojson }};
+  const jePending = {{ je_pending|tojson }};
+  const jeInProgress = {{ je_inprogress|tojson }};
+  const jeResolved = {{ je_resolved|tojson }};
+
+  const mapPoints = {{ map_points|tojson }};
+
+  // Line Chart: 30 days
+  new Chart(document.getElementById('tsChart'), {
+    type: 'line',
+    data: {
+      labels: dates30,
+      datasets: [{
+        label: 'Complaints',
+        data: series30,
+        tension: 0.3,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { autoSkip: true, maxTicksLimit: 10 } },
+        y: { beginAtZero: true, precision: 0 }
+      }
+    }
+  });
+
+  // Pie: Status distribution
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+      labels: ['Pending', 'In Progress', 'Resolved'],
+      datasets: [{
+        data: [pendingCount, inprogressCount, resolvedCount]
+      }]
+    },
+    options: { responsive: true }
+  });
+
+  // Stacked Bar: JE performance
+  new Chart(document.getElementById('jeBar'), {
+    type: 'bar',
+    data: {
+      labels: jeLabels,
+      datasets: [
+        { label: 'Pending', data: jePending, stack: 'stack1' },
+        { label: 'In Progress', data: jeInProgress, stack: 'stack1' },
+        { label: 'Resolved', data: jeResolved, stack: 'stack1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        x: { stacked: true },
+        y: { stacked: true, beginAtZero: true, precision: 0 }
+      }
+    }
+  });
+
+  // Leaflet Map
+  const map = L.map('map');
+  // Auto-fit to markers later; set a default view (India) as fallback
+  map.setView([22.3511148, 78.6677428], 4);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const markers = [];
+  const statusColor = (s) => {
+    if (s === 'Resolved') return 'green';
+    if (s === 'In Progress') return 'blue';
+    return 'orange';
+  };
+
+  mapPoints.forEach(p => {
+    if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return;
+    const m = L.circleMarker([p.lat, p.lng], {
+      radius: 7,
+      color: statusColor(p.status),
+      fillOpacity: 0.7
+    })
+      .addTo(map)
+      .bindPopup(`
+        <strong>Ticket:</strong> ${p.ticket_id}<br/>
+        <strong>Status:</strong> ${p.status}<br/>
+        <strong>Address:</strong> ${p.address}
+      `);
+    markers.push(m);
+  });
+
+  if (markers.length) {
+    const group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.2));
+  }
+</script>
+
+</body>
+</html>
